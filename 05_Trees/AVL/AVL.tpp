@@ -20,6 +20,7 @@ template<typename T>
 void AVL<T>::insert(TreeNode<T>*& actual, T valor){
     if(actual == nullptr){
         actual = new TreeNode<T>(valor);
+        return;
 
     }else if(valor < actual -> valor){
         insert(actual -> izquierda, valor);
@@ -28,6 +29,8 @@ void AVL<T>::insert(TreeNode<T>*& actual, T valor){
         insert(actual -> derecha, valor);
         
     }
+
+    actual = rebalance(actual);
 }
 
 template<typename T>
@@ -43,10 +46,22 @@ bool AVL<T>::remove(TreeNode<T>*& actual, T valor){
     if(actual == nullptr){
         return false;
     }else if(valor < actual -> valor){
-        return remove(actual -> izquierda, valor);
+        bool eliminado = remove(actual -> izquierda, valor);
+        
+        if(eliminado){
+            actual = rebalance(actual);
+        }
 
+        return eliminado;
+        
     }else if(valor > actual -> valor){
-        return remove(actual -> derecha, valor);
+        bool eliminado = remove(actual -> derecha, valor);
+        
+        if(eliminado){
+            actual = rebalance(actual);
+        }
+
+        return eliminado;
 
     }else if(valor == actual -> valor){
 
@@ -58,7 +73,13 @@ bool AVL<T>::remove(TreeNode<T>*& actual, T valor){
             TreeNode<T>* padrasto = findMin(actual -> derecha);
             actual -> valor = padrasto -> valor;
         
-            return remove(actual -> derecha, padrasto -> valor);
+            bool eliminado = remove(actual -> derecha, padrasto -> valor);
+            
+            if(eliminado){
+                actual = rebalance(actual);
+            }
+
+            return eliminado;
 
         }else if(actual -> izquierda != nullptr || actual -> derecha != nullptr){
             TreeNode<T>* huerfanito;
@@ -338,7 +359,7 @@ int AVL<T>::balanceFactor(TreeNode<T>* actual){
 }
 
 template<typename T>
-TreeNode<T>* rotateRight(TreeNode<T>* actual){
+TreeNode<T>* AVL<T>::rotateRight(TreeNode<T>* actual){
     if(actual == nullptr || actual -> izquierda == nullptr){
         return actual;
     }
@@ -355,7 +376,7 @@ TreeNode<T>* rotateRight(TreeNode<T>* actual){
 }
 
 template<typename T>
-TreeNode<T>* rotateLeft(TreeNode<T>* actual){
+TreeNode<T>* AVL<T>::rotateLeft(TreeNode<T>* actual){
     if(actual == nullptr || actual -> derecha == nullptr){
         return actual;
     }
@@ -370,8 +391,8 @@ TreeNode<T>* rotateLeft(TreeNode<T>* actual){
     return newRoot;
 }
 
-
-TreeNode<T>* rebalance(TreeNode<T>* actual){
+template<typename T>
+TreeNode<T>* AVL<T>::rebalance(TreeNode<T>* actual){
     int factor = balanceFactor(actual);
     
     if(factor > 1 || factor < -1){
@@ -398,4 +419,32 @@ TreeNode<T>* rebalance(TreeNode<T>* actual){
     
 
     return actual;
+}
+
+template<typename T>
+bool AVL<T>::isBalance(){
+    return isBalance(raiz);
+}
+
+template<typename T>
+bool AVL<T>::isBalance(TreeNode<T>* actual){
+    if (actual == nullptr){
+        return true;
+    }
+
+    int balance = balanceFactor(actual);
+    if(balance > 1 || balance < -1){
+        return false;
+    }
+
+    bool izquierda = isBalance(actual -> izquierda);
+    if(!izquierda){
+        return izquierda;
+    }
+    bool derecha = isBalance(actual -> derecha);
+    if(!derecha){
+        return derecha;
+    }
+
+    return true;
 }

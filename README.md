@@ -192,11 +192,11 @@ Ejercicios de repaso
 - ✔️ size
 
 ### AVL Tree
-- [ ] insert
-- [ ] remove
-- [ ] rotations (LL, RR, LR, RL)
-- [ ] balance factor
-- [ ] search
+- ✔️ insert
+- ✔️ remove
+- ✔️ rotations (LL, RR, LR, RL)
+- ✔️ balance factor
+- ✔️ search
 
 ### Heap
 - [ ] insert

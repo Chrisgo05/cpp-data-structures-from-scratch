@@ -31,9 +31,11 @@ class AVL{
         TreeNode<T>* rotateRight(TreeNode<T>* actual);
         TreeNode<T>* rebalance(TreeNode<T>* actual);
 
+        bool isBalance(TreeNode<T>* actual);
+
     public:
-        BinarySearchTree();
-        ~BinarySearchTree();
+        AVL();
+        ~AVL();
 
         void insert(T valor);
         bool remove(T valor);
@@ -52,6 +54,8 @@ class AVL{
         int altura();
 
         void printTree();
+
+        bool isBalance();
 
 };
 
