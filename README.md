@@ -200,7 +200,7 @@ Ejercicios de repaso
 
 ### Heap
 - ✔️ insert
-- ✔️/[ ] remove (extract min/max)
+- ✔️/✔️ remove (extract min/max)
 - ✔️ heapify
 - ✔️ peek
 - ✔️ buildHeap
@@ -310,11 +310,11 @@ Cada estructura incluye:
 
 Actualmente trabajando en:
 
-impresion de bst bonito
+* Heap terminado
 
 ## 📚 Próximos pasos
 
-* Continuar con avl.
+* Seguir con Hashtable
 
 
 

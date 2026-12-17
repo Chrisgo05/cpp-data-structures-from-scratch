@@ -1,20 +1,45 @@
+
 #include <iostream>
 #include <vector>
+#include <string>
 #include "Heap.h"
 
 int main(){
 
-    Heap<int> heap;
+    std::vector<std::string> palabras = {
+        "pera", "manzana", "uva", "banana",
+        "naranja", "kiwi", "fresa"
+    };
 
-    std::vector<int> numeros = {20, 5, 15, 30, 10, 8, 25};
+    // Min-Heap de strings
+    Heap<std::string> minHeap(HeapType::Min);
+    minHeap.buildHeap(palabras);
 
-    heap.buildHeap(numeros);
+    std::cout << "Min-Heap (strings):" << std::endl;
+    std::cout << "Peek: " << minHeap.peek() << std::endl;
 
-    std::cout << "Min-Heap construido:" << std::endl;
+    while(!palabras.empty()){
+        std::cout << minHeap.remove() << " ";
+        palabras.pop_back();
+    }
 
-    while(!numeros.empty()){
-        std::cout << heap.remove() << " ";
-        numeros.pop_back();
+    std::cout << "\n\n";
+
+    // Max-Heap de strings
+    palabras = {
+        "pera", "manzana", "uva", "banana",
+        "naranja", "kiwi", "fresa"
+    };
+
+    Heap<std::string> maxHeap(HeapType::Max);
+    maxHeap.buildHeap(palabras);
+
+    std::cout << "Max-Heap (strings):" << std::endl;
+    std::cout << "Peek: " << maxHeap.peek() << std::endl;
+
+    while(!palabras.empty()){
+        std::cout << maxHeap.remove() << " ";
+        palabras.pop_back();
     }
 
     std::cout << std::endl;

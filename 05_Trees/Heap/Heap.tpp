@@ -1,6 +1,9 @@
 #include <iostream>
 
 template<typename T>
+Heap<T>::Heap(HeapType tipo) : tipo(tipo){}
+
+template<typename T>
 void Heap<T>::swap(int indice1, int indice2){
     T temp = elementos[indice1];
 
@@ -12,40 +15,55 @@ template<typename T>
 void Heap<T>::shiftUp(int indice){
     if(indice >= 1){
 
+        bool cambio = false;
         int padre = (indice - 1) / 2;
 
-        if(elementos[indice] < elementos[padre]){
-            swap(indice, padre);
+        if(tipo == HeapType::Min){
+            cambio = (elementos[indice] < elementos[padre]);
         }else{
-            return;
+            cambio = (elementos[indice] > elementos[padre]);
         }
 
-        shiftUp(padre);
+
+        if(cambio){
+            swap(indice, padre);
+            shiftUp(padre);
+        }
     }
 }
 
 template<typename T>
 void Heap<T>::shiftDown(int indice){
     
-        int minimo = indice;
-    
-        int izquierdo = indice * 2 + 1;
-        int derecho = indice * 2 + 2;
-    
-        if((tam - 1) >= izquierdo && elementos[minimo] > elementos[izquierdo]){
-            minimo = izquierdo;
-        }
-        
-        if((tam - 1) >= derecho && elementos[minimo] > elementos[derecho]){
-            minimo = derecho;
+    int prioridad = indice;
+
+    int izquierdo = indice * 2 + 1;
+    int derecho = indice * 2 + 2;
+
+    if(tipo == HeapType::Min){
+        if((tam - 1) >= izquierdo && elementos[prioridad] > elementos[izquierdo]){
+            prioridad = izquierdo;
         }
 
-        if(minimo == indice){
-            return;
+        if((tam - 1) >= derecho && elementos[prioridad] > elementos[derecho]){
+            prioridad = derecho;
         }
-    
-        swap(indice, minimo);
-        shiftDown(minimo);
+        
+    }else{
+        if((tam - 1) >= izquierdo && elementos[prioridad] < elementos[izquierdo]){
+            prioridad = izquierdo;
+        }
+
+        if((tam - 1) >= derecho && elementos[prioridad] < elementos[derecho]){
+            prioridad = derecho;
+        }
+
+    }
+  
+    if(indice != prioridad){
+        swap(indice, prioridad);
+        shiftDown(prioridad);
+    }
 
 }
 
