@@ -199,11 +199,11 @@ Ejercicios de repaso
 - ✔️ search
 
 ### Heap
-- [ ] insert
-- [ ] remove (extract min/max)
-- [ ] heapify
-- [ ] peek
-- [ ] buildHeap
+- ✔️ insert
+- ✔️/[ ] remove (extract min/max)
+- ✔️ heapify
+- ✔️ peek
+- ✔️ buildHeap
 
 ---
 
