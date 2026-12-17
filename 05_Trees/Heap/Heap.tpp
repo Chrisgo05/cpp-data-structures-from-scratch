@@ -50,15 +50,59 @@ void Heap<T>::shiftDown(int indice){
 }
 
 template<typename T>
-void Heap<T>::heapify();
+void Heap<T>::heapify(){
+    int padre = tam / 2 - 1;
 
-
+    for(int i = padre; i >= 0; i--){
+        shiftDown(i);
+    }
+}
 
 template<typename T>
-T Heap<T>::peek();
+T Heap<T>::peek(){
+    
+    try{   
+        if(tam == 0){
+            throw std::out_of_range("Heap is empty");
+        }
+
+        return elementos[0];
+
+    }catch(const std::out_of_range& e){
+
+        std::cout << "ERROR: " << e.what() << std::endl;
+        return T{};
+
+    }
+}
 
 template<typename T>
-T Heap<T>::remove();
+T Heap<T>::remove(){
+    
+    try{    
+        
+        if(tam == 0){
+            throw std::out_of_range("Heap is empty");
+        }
+        
+        T eliminado = elementos[0];
+        elementos[0] = elementos[tam - 1];
+        elementos.pop_back();
+        tam--;
+
+        if(tam > 1){
+            shiftDown(0);
+        }
+        
+        return eliminado;
+
+    }catch(const std::out_of_range& e){
+
+        std::cout << "ERROR: " << e.what() << std::endl;
+        return T{};
+    }
+
+}
 
 template<typename T>
 void Heap<T>::insert(T valor){
@@ -70,4 +114,9 @@ void Heap<T>::insert(T valor){
 }
 
 template<typename T>
-void Heap<T>::buildHeap(vector<T> valores);
+void Heap<T>::buildHeap(std::vector<T> valores){
+    tam = valores.size();
+    elementos = valores;
+
+    heapify();
+}
