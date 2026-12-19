@@ -310,11 +310,11 @@ Cada estructura incluye:
 
 Actualmente trabajando en:
 
-* Heap terminado
+* HashTable contructor y destructor terminado
 
 ## 📚 Próximos pasos
 
-* Seguir con Hashtable
+* Hash fucntion
 
 
 
