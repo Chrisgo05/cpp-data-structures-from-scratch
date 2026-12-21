@@ -20,3 +20,26 @@ HashTable<T>::~HashTable(){
 
     delete[] tabla;
 }
+
+int HashTable<T>::strTransformer(std::string valor){
+    
+    int clave = 0;
+    
+    for(char c : valor){
+        clave += static_cast<int>(c);
+    }
+    
+    return clave;
+}
+
+int HashTable<T>::strTransformer(int valor){
+    return valor;
+}
+
+
+int HashTable<T>::Hashfunction(int clave){
+    
+    int indice = ((clave % capacidad) + capacidad) % capacidad;
+
+    return indice;
+}
