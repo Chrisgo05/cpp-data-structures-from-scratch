@@ -210,11 +210,11 @@ Ejercicios de repaso
 ## 🗂 Hashing/
 
 ### Hash Table
-- [ ] insert
-- [ ] remove
-- [ ] search
-- [ ] hash function
-- [ ] collision handling (chaining / open addressing)
+- ✔️ insert
+- ✔️ remove
+- ✔️ search
+- ✔️ hash function
+- [ ] collision handling (✔️chaining / []open addressing)
 
 ---
 

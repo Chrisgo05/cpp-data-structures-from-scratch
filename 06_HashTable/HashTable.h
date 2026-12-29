@@ -15,6 +15,8 @@ class HashTable{
         ~HashTable();
 
         void insert(T valor);
+        Nodo<T>* search(T valor);
+        bool remove(T valor);
 
 };
 

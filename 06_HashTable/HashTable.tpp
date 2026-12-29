@@ -49,9 +49,65 @@ void HashTable<T>::insert(T valor){
 
     Nodo<T>* nodo = new Nodo(valor);
     int indice = Hashfunction(strTransformer(valor));
-
+    
     Nodo<T>* a_nodo = tabla[indice];
     nodo -> siguiente = a_nodo;
     tabla[indice] = nodo;
+    
+}
 
+template<typename T>
+Nodo<T>* HashTable<T>::search(T valor){
+
+    int indice = Hashfunction(strTransformer(valor));
+    
+    if(tabla[indice] == nullptr){
+        return nullptr;
+    }
+
+    Nodo<T>* actual = tabla[indice];
+    while(actual != nullptr){
+        if(actual -> valor == valor){
+            return actual;
+        }
+
+        actual = actual -> siguiente;
+    }
+
+    return nullptr;
+}
+
+template<typename T>
+bool HashTable<T>::remove(T valor){
+
+    int indice = Hashfunction(strTransformer(valor));
+
+    if(tabla[indice] == nullptr){
+        return false;
+    }
+
+    Nodo<T>* actual = tabla[indice];
+    Nodo<T>* siguiente = actual -> siguiente;
+    if(tabla[indice] -> valor == valor){
+        delete tabla[indice];
+        tabla[indice] = siguiente;
+        return true;
+    }
+    
+    actual = tabla[indice] -> siguiente;
+    Nodo<T>* anterior = tabla[indice];
+    
+    while(actual != nullptr){
+        if(actual -> valor == valor){
+            siguiente = actual -> siguiente;
+            anterior -> siguiente = siguiente;
+            delete actual;
+            return true;
+        }
+
+        anterior = anterior -> siguiente;
+        actual = actual -> siguiente;
+    }
+
+    return false;
 }
