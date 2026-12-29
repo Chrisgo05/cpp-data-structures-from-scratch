@@ -14,6 +14,8 @@ class HashTable{
         HashTable(int capacidad);
         ~HashTable();
 
+        void insert(T valor);
+
 };
 
 #include "HashTable.tpp"

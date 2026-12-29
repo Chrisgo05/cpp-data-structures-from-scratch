@@ -43,3 +43,15 @@ int HashTable<T>::Hashfunction(int clave){
 
     return indice;
 }
+
+template<typename T>
+void HashTable<T>::insert(T valor){
+
+    Nodo<T>* nodo = new Nodo(valor);
+    int indice = Hashfunction(strTransformer(valor));
+
+    Nodo<T>* a_nodo = tabla[indice];
+    nodo -> siguiente = a_nodo;
+    tabla[indice] = nodo;
+
+}
