@@ -1,3 +1,4 @@
+#include "../Nodo.h"
 #include <iostream>
 
 template<typename T>

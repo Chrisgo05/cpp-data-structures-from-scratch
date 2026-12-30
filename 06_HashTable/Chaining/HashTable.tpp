@@ -21,6 +21,7 @@ HashTable<T>::~HashTable(){
     delete[] tabla;
 }
 
+template<typename T>
 int HashTable<T>::strTransformer(std::string valor){
     
     int clave = 0;
@@ -32,11 +33,12 @@ int HashTable<T>::strTransformer(std::string valor){
     return clave;
 }
 
+template<typename T>
 int HashTable<T>::strTransformer(int valor){
     return valor;
 }
 
-
+template<typename T>
 int HashTable<T>::Hashfunction(int clave){
     
     int indice = ((clave % capacidad) + capacidad) % capacidad;

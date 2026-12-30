@@ -267,7 +267,10 @@ cpp-data-structures/
 │   ├── AVL/
 │   └── Heap/
 │
-├── 06_HashTable/
+06_HashTable/
+│   ├── Chaining/
+│   └── OpenAddressing/
+│
 │
 └── 07_Graphs/
 ```
