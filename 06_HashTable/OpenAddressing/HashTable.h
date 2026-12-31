@@ -17,7 +17,7 @@ public:
 
     bool insert(T valor);
     bool remove(T valor);
-    bool search(T valor);
+    Slot<T>* search(T valor);
 };
 
 #include "HashTable.tpp"

@@ -72,6 +72,21 @@ bool HashTable<T>::remove(T valor){
 }
 
 template<typename T>
-bool HashTable<T>::search(T valor){
+Slot<T>* HashTable<T>::search(T valor){
+    int indice = Hashfunction(strTransformer(valor));
 
+    for(int i = 0; i < capacidad; i++){
+        if(tabla[indice] -> estado == Estado::Occupied && tabla[indice] -> valor == valor){
+            return tabla[indice];
+
+        }
+
+        if(tabla[indice] -> estado == Estado::Empty){
+            return nullptr;
+        }
+
+        indice = (indice + 1) % capacidad;
+    }
+
+    return nullptr;
 }
