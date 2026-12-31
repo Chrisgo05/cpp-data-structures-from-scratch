@@ -1,9 +1,15 @@
-HashTable(int capacidad){
+template<typename T>
+HashTable<T>::HashTable(int capacidad){
+    if(capacidad <= 0){
+        throw std::invalid_argument("No puede tener capcidad negativa o nula");
+    }
+
     this -> capacidad = capacidad;
     tabla = new Slot<T>[capacidad](); 
 }
 
-~HashTable(){
+template<typename T>
+HashTable<T>::~HashTable(){
     delete[] tabla;
 }
 
@@ -39,27 +45,33 @@ bool HashTable<T>::insert(T valor){
     int primerD = -1;
 
     for(int i = 0; i < capacidad; i++){
-        if(tabla[indice] -> estado == Estado::Empty){
+        if(tabla[indice].estado == Estado::Empty){
             if(primerD < 0){
-                tabla[indice] -> valor = valor;
-                tabla[indice] -> estado = Estado::Occupied;
+                tabla[indice].valor = valor;
+                tabla[indice].estado = Estado::Occupied;
                 return true;
 
             }else{
-                tabla[primerD] -> valor = valor;
-                tabla[primerD] -> estado = Estado::Occupied;
+                tabla[primerD].valor = valor;
+                tabla[primerD].estado = Estado::Occupied;
                 return true;
             }
 
-        }else if(tabla[indice] -> estado == Estado::Deleted && primerD < 0){
+        }else if(tabla[indice].estado == Estado::Deleted && primerD < 0){
             primerD = indice;
         }
 
-        if(tabla[indice] -> estado == Estado::Occupied && tabla[indice] -> valor == valor){
+        if(tabla[indice].estado == Estado::Occupied && tabla[indice].valor == valor){
             return false;
         }
 
         indice = (indice + 1) % capacidad;
+    }
+
+    if(primerD >= 0){
+        tabla[primerD].valor = valor;
+        tabla[primerD].estado = Estado::Occupied;
+        return true;
     }
 
     return false;
@@ -68,7 +80,13 @@ bool HashTable<T>::insert(T valor){
 
 template<typename T>
 bool HashTable<T>::remove(T valor){
+    Slot<T>* eliminando = search(valor);
+    if(eliminando != nullptr){
+        eliminando -> estado = Estado::Deleted;
+        return true;
+    }
 
+    return false;
 }
 
 template<typename T>
@@ -76,12 +94,12 @@ Slot<T>* HashTable<T>::search(T valor){
     int indice = Hashfunction(strTransformer(valor));
 
     for(int i = 0; i < capacidad; i++){
-        if(tabla[indice] -> estado == Estado::Occupied && tabla[indice] -> valor == valor){
-            return tabla[indice];
+        if(tabla[indice].estado == Estado::Occupied && tabla[indice].valor == valor){
+            return &tabla[indice];
 
         }
 
-        if(tabla[indice] -> estado == Estado::Empty){
+        if(tabla[indice].estado == Estado::Empty){
             return nullptr;
         }
 

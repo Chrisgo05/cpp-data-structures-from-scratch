@@ -214,7 +214,7 @@ Ejercicios de repaso
 - ✔️ remove
 - ✔️ search
 - ✔️ hash function
-- [ ] collision handling (✔️chaining / []open addressing)
+- ✔️ collision handling (✔️chaining / ✔️open addressing)
 
 ---
 

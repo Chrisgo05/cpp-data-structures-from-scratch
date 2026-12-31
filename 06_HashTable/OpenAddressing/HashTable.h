@@ -1,4 +1,6 @@
-#include "estado.h"
+#pragma once
+#include<string>
+#include <stdexcept>
 #include "slot.h"
 
 template<typename T>
