@@ -30,6 +30,18 @@ bool peek(int pila[], int top, int& peekeado){
     }
 }
 
+bool empty(int top){
+    if(top >= 0){
+        return false;
+    }
+
+    return true;
+}
+
+int size(int top){
+    return top + 1;
+}
+
 int main()
 {
     int n = 5;

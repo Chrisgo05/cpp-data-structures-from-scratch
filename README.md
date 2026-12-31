@@ -38,8 +38,8 @@ Stack (Array-based)
 - ✔️ push  
 - ✔️ pop  
 - ✔️ peek  
-- [ ] empty  
-- [ ] size  
+- ✔️ empty  
+- ✔️ size  
 
 Queue (Array-based)  
 - ✔️ enqueue  
