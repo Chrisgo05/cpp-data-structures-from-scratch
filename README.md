@@ -44,10 +44,10 @@ Stack (Array-based)
 Queue (Array-based)  
 - ✔️ enqueue  
 - ✔️ dequeue  
-- [ ] front  
-- [ ] back  
-- [ ] empty  
-- [ ] size  
+- ✔️ front  
+- ✔️ back  
+- ✔️ empty  
+- ✔️ size  
 
 Templates  
 - ✔️ Concepto de templates  
